@@ -65,7 +65,7 @@ export default function App() {
         fetchModalidades(),
       ]);
       setLocalidades(locs);
-      const ESTADO_MAP = { 3: "rechazado", 4: "validado", 5: "pendiente" };
+      const ESTADO_MAP = { 3: "rechazado", 4: "validado", 5: "pendiente", 7: "completar carga" };
       const normalizar = (r) => ({
         ...r,
         estado: r.estado?.trim() || ESTADO_MAP[r.estado_id] || r.estado,

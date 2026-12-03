@@ -89,9 +89,15 @@ export function ModalDetalleRegistro({ registro: r, onClose, localidades = [] })
 }
 
 // ─── TABLA REGISTROS ─────────────────────────────────────────────────────────
-export default function TablaRegistros({ registros, usuario, compact = false, onReabrir, onEditar, onEditarCarga, localidades = [] }) {
+export default function TablaRegistros({ registros, usuario, compact = false, onReabrir, onEditar, onEditarCarga, onEditarEstado7, localidades = [] }) {
   const [detalle, setDetalle] = useState(null);
   const isMobile = useMobile();
+
+  // Estado 7 (Completar Carga): botón rojo "Editar Carga" (dueño del registro o roles 1 y 5)
+  const editarEstado7 = onEditarEstado7 || onReabrir;
+  const puedeEditarEstado7 = (r) =>
+    Number(r.estado_id) === 7 && editarEstado7 &&
+    (Number(r.usuario_id_carga) === Number(usuario.id) || [1, 5].includes(Number(usuario.rol_id)));
   const locNombre = (id) => localidades.find((l) => Number(l.id) === Number(id))?.nombre || id;
 
   // Cuenta cuántas parcelas (registros_det) tiene cada beneficiario (ci) en la lista visible
@@ -173,6 +179,9 @@ export default function TablaRegistros({ registros, usuario, compact = false, on
                 {r.estado === "validado" && [1, 3, 5].includes(usuario.rol_id) && onReabrir && (
                   <button onClick={() => onReabrir(r)} style={{ flex: 1, padding: "8px 0", background: "#FEF3C7", color: "#92400E", border: "none", borderRadius: 8, fontSize: 12, cursor: "pointer", fontWeight: 600 }}>Editar</button>
                 )}
+                {puedeEditarEstado7(r) && (
+                  <button onClick={() => editarEstado7(r)} style={{ flex: 1, padding: "8px 0", background: "#DC2626", color: C.blanco, border: "none", borderRadius: 8, fontSize: 12, cursor: "pointer", fontWeight: 600 }}>Editar Carga</button>
+                )}
               </div>
             </div>
           ))}
@@ -244,6 +253,9 @@ export default function TablaRegistros({ registros, usuario, compact = false, on
                     )}
                     {r.estado === "validado" && [1, 3, 5].includes(usuario.rol_id) && onReabrir && (
                       <button onClick={() => onReabrir(r)} style={{ padding: "5px 12px", background: "#FEF3C7", color: "#92400E", border: "none", borderRadius: 8, fontSize: 11, cursor: "pointer", fontWeight: 600 }}>Editar</button>
+                    )}
+                    {puedeEditarEstado7(r) && (
+                      <button onClick={() => editarEstado7(r)} style={{ padding: "5px 12px", background: "#DC2626", color: C.blanco, border: "none", borderRadius: 8, fontSize: 11, cursor: "pointer", fontWeight: 600, whiteSpace: "nowrap" }}>Editar Carga</button>
                     )}
                   </div>
                 </td>

@@ -6,6 +6,7 @@ export function Badge({ estado }) {
     pendiente: { bg: "#FFFBEB", c: "#B45309", t: "⏳ Pendiente" },
     validado: { bg: "#ECFDF5", c: "#065F46", t: "✅ Validado" },
     rechazado: { bg: "#FEF2F2", c: "#991B1B", t: "❌ Rechazado" },
+    "completar carga": { bg: "#FEE2E2", c: "#DC2626", t: "📝 Completar Carga" },
   }[estado] || { bg: "#F1F5F9", c: "#475569", t: estado };
 
   return (

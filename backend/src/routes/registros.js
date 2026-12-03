@@ -430,8 +430,8 @@ router.put(
 
       const tipoId = tipo ? TIPO_IDS[tipo] : det.tipo_registro_id;
       const ahora  = new Date().toISOString();
-      // Si era rechazado → reenviar a validación (pendiente); si no, mantener estado
-      const nuevoEstado = det.estado_id === 3 ? 5 : det.estado_id;
+      // Si era rechazado (3) o completar carga (7) → reenviar a validación (pendiente); si no, mantener estado
+      const nuevoEstado = [3, 7].includes(det.estado_id) ? 5 : det.estado_id;
 
       // Actualizar header si cambian datos del beneficiario
       if (titular !== undefined || ci !== undefined || celular !== undefined ||

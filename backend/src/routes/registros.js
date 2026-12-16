@@ -6,7 +6,7 @@ const { requireRolId, puedeAccederLocalidad } = require("../middlewares/roles");
 
 // estados: 3=Rechazado, 4=Validado, 5=Pendiente
 // tipo_registro: 1=Conectado, 2=Adecuación
-const ESTADO_IDS = { pendiente: 5, validado: 4, rechazado: 3 };
+const ESTADO_IDS = { pendiente: 5, validado: 4, rechazado: 3, "completar carga": 7 };
 const TIPO_IDS   = { conectado: 1, adecuacion: 2 };
 
 // ─── Vista plana: JOIN registros (cabecera) + registros_det (parcela) ─────────

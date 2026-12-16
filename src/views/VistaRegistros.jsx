@@ -140,6 +140,7 @@ export default function VistaRegistros({ registros, usuario, onReabrir, localida
             <option value="pendiente">⏳ Pendiente</option>
             <option value="validado">✅ Validado</option>
             <option value="rechazado">❌ Rechazado</option>
+            <option value="completar carga">📝 Completar Carga</option>
           </Select>
         </div>
 
